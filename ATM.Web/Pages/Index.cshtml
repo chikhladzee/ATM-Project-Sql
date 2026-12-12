@@ -1,0 +1,50 @@
+﻿@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "ATM Home";
+}
+
+<div class="container mt-5">
+    <div class="text-center">
+        <h1 class="display-4">ATM System</h1>
+
+        <p class="lead">
+            Welcome to our ATM banking system.
+        </p>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3>Login</h3>
+
+                    <p>
+                        Access your account.
+                    </p>
+
+                    <a href="/Login" class="btn btn-primary">
+                        Sign In
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h3>Register</h3>
+
+                    <p>
+                        Create a new ATM account.
+                    </p>
+
+                    <a href="/Register" class="btn btn-success">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

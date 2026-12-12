@@ -1,0 +1,253 @@
+
+@page
+@using ATM.Domain.Models.DTOs
+@model AdminDashboardModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4 d-flex gap-2">
+        <h2>Admin Dashboard</h2>
+        <p class="text-muted">
+            Welcome, @User.Identity?.Name!
+            Here is the system overview.
+        </p>
+    </div>
+
+    <div class="mb-4">
+        <a asp-page="/Admin/Users" class="btn btn-primary">
+            Manage Users
+        </a>
+        <a asp-page="/Admin/Loans" class="btn btn-primary">
+            Manage Loans
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Clients</h6>
+                    <h3>@Model.Dashboard.TotalClients</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Transactions</h6>
+                    <h3>@Model.Dashboard.TotalTransactions</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Deposits</h6>
+                    <h3 class="text-success">
+                        @Model.Dashboard.TotalDeposits.ToString("C")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Withdrawals</h6>
+                    <h3 class="text-danger">
+                        @Model.Dashboard.TotalWithdrawals.ToString("C")
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Loan Requests</h6>
+                    <h3>@Model.Dashboard.TotalLoanRequests</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Pending Loans</h6>
+                    <h3 class="text-warning">
+                        @Model.Dashboard.PendingLoans
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Approved Loans</h6>
+                    <h3 class="text-success">
+                        @Model.Dashboard.ApprovedLoans
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Rejected Loans</h6>
+                    <h3 class="text-danger">
+                        @Model.Dashboard.RejectedLoans
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Loan Approval Rate</h5>
+
+                    <h2 class="text-primary">
+                        @Model.Dashboard.LoanApprovalRate.ToString("F2")%
+                    </h2>
+
+                    <div class="progress mt-3" style="height: 12px;">
+                        <div class="progress-bar"
+                             role="progressbar"
+                             style="width: @Model.Dashboard.LoanApprovalRate%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Last 10 Days - Financial Statistics</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Deposits</th>
+                        <th>Withdrawals</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    @foreach (DailyFinancialStatsDto day in Model.Dashboard.DailyFinancialStats)
+                    {
+                        <tr>
+                            <td>@day.Date.ToString("dd MMM yyyy")</td>
+
+                            <td class="text-success">
+                                @day.TotalDeposits.ToString("C")
+                            </td>
+
+                            <td class="text-danger">
+                                @day.TotalWithdrawals.ToString("C")
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Top Loan Applicants</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Loan Requests</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    @foreach (TopLoanApplicantDto applicant in Model.Dashboard.TopLoanApplicants)
+                    {
+                        <tr>
+                            <td>@applicant.Username</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @applicant.RequestCount
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Recent Transactions</h5>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    @foreach (TransactionDto transaction in Model.Dashboard.RecentTransactions)
+                    {
+                        <tr>
+                            <td>@transaction.Id</td>
+
+                            <td>
+                                @if (transaction.Type.ToString() == "Deposit")
+                                {
+                                    <span class="badge bg-success">Deposit</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Withdrawal</span>
+                                }
+                            </td>
+
+                            <td>@transaction.Amount.ToString("C")</td>
+
+                            <td>
+                                @transaction.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

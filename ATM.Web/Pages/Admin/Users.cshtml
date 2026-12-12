@@ -1,0 +1,140 @@
+
+@page
+@using ATM.Domain.Models.DTOs
+@model UsersModel
+
+@{
+    ViewData["Title"] = "Users Management";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Users Management</h2>
+            <p class="text-muted mb-0">
+                View all registered users.
+            </p>
+        </div>
+
+        <a asp-page="/Admin/Dashboard" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Registered Users</h5>
+
+            <span class="badge bg-primary">
+                Total: @Model.Users.Count
+            </span>
+        </div>
+
+        <div class="card-body">
+            <form method="get" class="mb-4">
+                <div class="row g-2">
+
+                    <div class="col-md-6">
+                        <input
+                            type="text"
+                            name="SearchTerm"
+                            value="@Model.SearchTerm"
+                            class="form-control"
+                            placeholder="Search by name or username..."/>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select name="RoleFilter" class="form-select">
+                            <option value="All" selected="@(Model.RoleFilter == "All")">
+                                All Roles
+                            </option>
+
+                            <option value="Admin" selected="@(Model.RoleFilter == "Admin")">
+                                Admin
+                            </option>
+
+                            <option value="Client" selected="@(Model.RoleFilter == "Client")">
+                                Client
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            Filter
+                        </button>
+
+                        <a asp-page="/Admin/Users" class="btn btn-outline-secondary">
+                            Clear
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Registered At</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    @if (Model.Users.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No users found.
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (UserDto user in Model.Users)
+                        {
+                            <tr>
+                                <td>@user.Id</td>
+                                <td>@user.FirstName</td>
+                                <td>@user.LastName</td>
+                                <td>@user.Username</td>
+
+                                <td>
+                                    @if (user.Role.ToString() == "Admin")
+                                    {
+                                        <span class="badge bg-danger">Admin</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-primary">Client</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @user.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                                </td>
+
+                                <td>
+                                    <a asp-page="/Admin/UserDetails"
+                                       asp-route-id="@user.Id"
+                                       class="btn btn-sm btn-outline-primary">
+                                        Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,169 @@
+@page
+@using ATM.Domain.Models.DTOs
+@using ATM.Domain.Models.Enums
+@model LoansModel
+
+@{
+    ViewData["Title"] = "My Loans";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">My Loans</h2>
+            <p class="text-muted mb-0">
+                Request a loan and track your application status.
+            </p>
+        </div>
+
+        <a asp-page="/Client/Dashboard" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Request a Loan</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post">
+
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Amount" class="form-label">
+                                Loan Amount
+                            </label>
+
+                            <input asp-for="Amount"
+                                   type="number"
+                                   step="0.01"
+                                   min="0.01"
+                                   class="form-control"
+                                   placeholder="Enter amount"/>
+
+                            <span asp-validation-for="Amount"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Submit Request
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">My Loan Requests</h5>
+
+                    <span class="badge bg-primary">
+                        Total: @Model.LoanRequests.Count
+                    </span>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle">
+
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Requested At</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+
+                            @if (Model.LoanRequests.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">
+                                        You haven't requested any loans yet.
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (LoanRequestDto loan in Model.LoanRequests)
+                                {
+                                    <tr>
+
+                                        <td>@loan.Id</td>
+
+                                        <td>@loan.Amount.ToString("C")</td>
+
+                                        <td>
+                                            @if (loan.Status == LoanStatus.Pending)
+                                            {
+                                                <span class="badge bg-warning text-dark">
+                                                        Pending
+                                                    </span>
+                                            }
+                                            else if (loan.Status == LoanStatus.Approved)
+                                            {
+                                                <span class="badge bg-success">
+                                                        Approved
+                                                    </span>
+                                            }
+                                            else if (loan.Status == LoanStatus.Rejected)
+                                            {
+                                                <span class="badge bg-danger">
+                                                        Rejected
+                                                    </span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @loan.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                                        </td>
+
+                                    </tr>
+                                }
+                            }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

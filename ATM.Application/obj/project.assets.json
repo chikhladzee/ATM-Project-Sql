@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "BCrypt.Net-Next/4.2.0": {
@@ -113,11 +113,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/amiko/Desktop/ATMProject/ATM.Application/ATM.Application.csproj",
+      "projectUniqueName": "/home/amiko/Desktop/ATM-Project-Sql/ATM.Application/ATM.Application.csproj",
       "projectName": "ATM.Application",
-      "projectPath": "/home/amiko/Desktop/ATMProject/ATM.Application/ATM.Application.csproj",
+      "projectPath": "/home/amiko/Desktop/ATM-Project-Sql/ATM.Application/ATM.Application.csproj",
       "packagesPath": "/home/amiko/.nuget/packages/",
-      "outputPath": "/home/amiko/Desktop/ATMProject/ATM.Application/obj/",
+      "outputPath": "/home/amiko/Desktop/ATM-Project-Sql/ATM.Application/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/amiko/.nuget/NuGet/NuGet.Config"
@@ -126,7 +126,6 @@
         "net10.0"
       ],
       "sources": {
-        "/usr/lib/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -134,8 +133,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "/home/amiko/Desktop/ATMProject/ATM.Domain/ATM.Domain.csproj": {
-              "projectPath": "/home/amiko/Desktop/ATMProject/ATM.Domain/ATM.Domain.csproj"
+            "/home/amiko/Desktop/ATM-Project-Sql/ATM.Domain/ATM.Domain.csproj": {
+              "projectPath": "/home/amiko/Desktop/ATM-Project-Sql/ATM.Domain/ATM.Domain.csproj"
             }
           }
         }
@@ -150,7 +149,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.100"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
@@ -182,7 +181,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/10.0.115/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/home/amiko/.dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

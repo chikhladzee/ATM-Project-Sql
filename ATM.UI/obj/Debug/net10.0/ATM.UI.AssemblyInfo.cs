@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ATM.UI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0d9befc40109ffe5fe43bb01ca95550c9752ee9f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8d0a796c3866bbe0654b0821d694760ac09423bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("ATM.UI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ATM.UI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

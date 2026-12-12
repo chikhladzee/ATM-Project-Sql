@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "BffDldSGrt0=",
+  "dgSpecHash": "YUWxOpNOJJs=",
   "success": true,
-  "projectFilePath": "/home/amiko/Desktop/ATMProject/ATM.UI/ATM.UI.csproj",
+  "projectFilePath": "/home/amiko/Desktop/ATM-Project-Sql/ATM.UI/ATM.UI.csproj",
   "expectedPackageFiles": [
     "/home/amiko/.nuget/packages/azure.core/1.50.0/azure.core.1.50.0.nupkg.sha512",
     "/home/amiko/.nuget/packages/azure.identity/1.17.1/azure.identity.1.17.1.nupkg.sha512",

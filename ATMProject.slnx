@@ -3,4 +3,5 @@
   <Project Path="ATM.Domain/ATM.Domain.csproj" />
   <Project Path="ATM.Infrastructure/ATM.Infrastructure.csproj" />
   <Project Path="ATM.UI/ATM.UI.csproj" />
+  <Project Path="ATM.Web/ATM.Web.csproj" />
 </Solution>
